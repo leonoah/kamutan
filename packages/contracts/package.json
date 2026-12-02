@@ -30,9 +30,9 @@
     "zod": "^3.25.28"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
+    "@types/node": "^22.20.7",
     "typescript": "^5.6.3",
-    "vitest": "^5.0.5",
+    "vitest": "^5.1.2",
     "zod-to-json-schema": "^3.25.2"
   }
 }
