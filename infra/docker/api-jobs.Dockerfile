@@ -34,6 +34,8 @@ RUN pnpm --filter @kamutan/contracts build \
 # ---------- runtime ----------
 FROM node:22-slim AS runtime
 ENV NODE_ENV=production
+# Debian security updates of the base image (Trivy: zlib1g, libzstd1, libpam*), same as worker-drawing.Dockerfile.
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
 # The job runs `node` only: drop the bundled npm/corepack (and their transitive CVEs) from the runtime image.
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
       /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
