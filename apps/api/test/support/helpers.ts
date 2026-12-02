@@ -10,6 +10,8 @@ export function testConfig(overrides: Record<string, string> = {}): AppConfig {
     QUEUE_DRIVER: 'memory',
     STORAGE_DRIVER: 'memory',
     UPLOAD_TOKEN_SECRET: UPLOAD_SECRET,
+    // Tests keep exercising the MFA gate (production default is off since 2.12.2026).
+    OFFBOARDING_REQUIRE_MFA: 'true',
     SWAGGER_ENABLED: 'false',
     ...overrides,
   });

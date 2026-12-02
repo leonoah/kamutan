@@ -237,11 +237,11 @@ describe('R-A1: share tokens never reach the request log', () => {
 });
 
 describe('R-A7: offboarding MFA cannot be disabled in production', () => {
-  it('config refuses OFFBOARDING_REQUIRE_MFA=false in production only', async () => {
+  it('admin MFA is off by default (owner decision 2.12.2026) and can be switched back on', async () => {
     const { loadConfig } = await import('../../src/config/config');
     const base = { UPLOAD_TOKEN_SECRET: 'x'.repeat(48), NODE_ENV: 'production' };
-    expect(() => loadConfig({ ...base, OFFBOARDING_REQUIRE_MFA: 'false' })).toThrow(/OFFBOARDING_REQUIRE_MFA/);
-    expect(loadConfig(base).OFFBOARDING_REQUIRE_MFA).toBe(true);
+    expect(loadConfig(base).OFFBOARDING_REQUIRE_MFA).toBe(false);
+    expect(loadConfig({ ...base, OFFBOARDING_REQUIRE_MFA: 'true' }).OFFBOARDING_REQUIRE_MFA).toBe(true);
     expect(loadConfig({ ...base, NODE_ENV: 'test', OFFBOARDING_REQUIRE_MFA: 'false', DATA_DRIVER: 'memory', STORAGE_DRIVER: 'memory', QUEUE_DRIVER: 'memory' }).OFFBOARDING_REQUIRE_MFA).toBe(false);
   });
 });
