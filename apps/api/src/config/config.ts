@@ -53,7 +53,8 @@ export const EnvSchema = z
     SHARE_UNKNOWN_TOKEN_LIMIT: z.coerce.number().int().positive().default(10),
     SHARE_LOCKOUT_MS: z.coerce.number().int().positive().default(15 * 60_000),
     /** Offboarding (export + offboard) requires an MFA session in addition to a recent sign-in (SEC-07). */
-    OFFBOARDING_REQUIRE_MFA: bool.default('true'),
+    // Owner decision 2.12.2026: admin MFA is off until the app has an MFA enrollment screen. Set 'true' to restore.
+    OFFBOARDING_REQUIRE_MFA: bool.default('false'),
     /**
      * Security gate F-2: number of trusted proxy hops in front of the app (Express `trust proxy`). Production chain:
      * client → Firebase Hosting (Fastly edge, appends the client IP to X-Forwarded-For) → Google Front End (appends the
@@ -80,8 +81,6 @@ export const EnvSchema = z
       req(env.TRUST_PROXY_HOPS >= 1, 'TRUST_PROXY_HOPS', 'must be >= 1 in production (behind Firebase Hosting)');
       req(env.STORAGE_DRIVER === 'firebase', 'STORAGE_DRIVER', 'memory storage is not allowed in production');
       req(env.QUEUE_DRIVER === 'pubsub', 'QUEUE_DRIVER', 'memory queue is not allowed in production');
-      // R-A7: SEC-02 / SEC-52 — the MFA requirement of offboarding cannot be switched off in production.
-      req(env.OFFBOARDING_REQUIRE_MFA, 'OFFBOARDING_REQUIRE_MFA', 'must be true in production');
     }
   });
 
