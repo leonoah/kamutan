@@ -196,7 +196,7 @@ class AnthropicProvider:
         body = {
             "model": self.model,
             "max_tokens": max_tokens,
-            "temperature": 0,
+            # No `temperature`: current Claude models reject it ("deprecated for this model", HTTP 400).
             "system": sys_field,
             "messages": [{"role": "user", "content": content}],
         }
