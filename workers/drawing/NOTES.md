@@ -185,7 +185,7 @@ org `orgs/{o}.settings.llmEnabled` (default false; read on every call via `docst
 failure = disabled) → images re-encoded to metadata-free PNG ≤ 1568 px → per-org cache
 `orgs/{o}/llm-cache/v1/{sha256(model,purpose,promptVersion,schema,vars,images)}.json.gz` (re-validated on read) →
 monthly budget `settings.llmMonthlyBudgetUsd` (default 30; spend in `orgs/{o}/llm-cache/usage/YYYY-MM.json`,
-optimistic-concurrency writes; worst case incl. one repair must fit) → provider (no tools, temperature 0, drawing
+optimistic-concurrency writes; worst case incl. one repair must fit) → provider (no tools, no sampling params, drawing
 text only inside `<data>` with `</data>` neutralised) → JSON parse + jsonschema, one repair retry → cache + usage.
 One structured log line per call (`logger kamutan.llm_gateway`, `extra={"llm": {...}}`): requestId, org, purpose,
 regionKind, provider, model, nImages, imageBytes, sentImageBytes, varsBytes, tokensIn/Out, costUsd, cacheHit,
